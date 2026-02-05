@@ -1,0 +1,95 @@
+:root {
+    --bg: #121212; /* Fundo escuro padrão para barbearias */
+    --text: #e0e0e0;
+    --accent-color: #d48e3a; /* Âmbar / Laranja Vintage */
+    --card-bg: #1a1a1a;
+    --border-ui: #2a2a2a;
+    --watermark: rgba(255, 255, 255, 0.03);
+}
+
+body.dark-mode {
+    --bg: #000000;
+    --text: #ffffff;
+    --accent-color: #ff9d00;
+    --card-bg: #111111;
+    --border-ui: #333;
+    --watermark: rgba(255, 157, 0, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); transition: 0.5s; overflow-x: hidden; }
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+/* MARCA D'ÁGUA */
+.watermark-bg {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-20deg);
+    font-size: 15vw; color: var(--watermark); font-weight: 900; z-index: -1; pointer-events: none;
+    text-transform: uppercase; white-space: nowrap; transition: 0.5s;
+}
+
+/* NAVEGAÇÃO */
+.nav-minimal { display: flex; justify-content: space-between; padding: 40px 0; align-items: center; }
+.logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: 2px; color: var(--accent-color); text-transform: uppercase; }
+.nav-links a { text-decoration: none; color: var(--text); margin-left: 25px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* LAYOUT PRINCIPAL */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-top: 40px;
+}
+
+/* COLUNA 1: BIO */
+.font-archival {
+    font-family: 'Playfair Display', serif;
+    font-size: 6.5rem;
+    line-height: 0.85;
+    font-style: italic;
+    margin-bottom: 40px;
+    color: var(--text);
+}
+
+.subtitle { color: var(--accent-color); letter-spacing: 5px; font-size: 0.75rem; font-weight: 700; display: block; margin-bottom: 10px; }
+.bio-text h3 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; color: #fff; }
+.bio-text p { font-size: 1rem; line-height: 1.8; opacity: 0.8; margin-bottom: 35px; text-align: justify; }
+
+.btn-main {
+    display: inline-block; padding: 18px 40px; background: var(--accent-color); color: #000;
+    text-decoration: none; font-weight: 700; font-size: 0.9rem; border-radius: 0px; transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.mini-feedbacks { margin-top: 60px; border-top: 1px solid var(--border-ui); padding-top: 30px; }
+.fb-item { margin-bottom: 25px; font-style: italic; font-size: 0.9rem; border-left: 4px solid var(--accent-color); padding-left: 20px; }
+.fb-item span { color: var(--accent-color); font-weight: 700; font-style: normal; display: block; margin-top: 5px; text-transform: uppercase; font-size: 0.75rem; }
+
+/* COLUNA 2: FOTO INDUSTRIAL */
+.frame-wrapper { position: relative; padding: 10px; }
+.frame-wrapper img { width: 100%; height: 650px; object-fit: cover; border-radius: 0px; position: relative; z-index: 2; filter: grayscale(20%) contrast(1.1); }
+.rugged-frame {
+    position: absolute; top: -10px; left: -10px; width: 90%; height: 90%;
+    border: 3px solid var(--accent-color); z-index: 1;
+}
+
+/* COLUNA 3: SERVIÇOS */
+.services-card { background: var(--card-bg); padding: 50px 40px; border: 1px solid var(--border-ui); position: sticky; top: 40px; }
+.services-card h2 { font-family: 'Playfair Display', serif; margin-bottom: 35px; letter-spacing: 3px; font-size: 1.8rem; text-align: center; color: var(--accent-color); }
+.service-list .s-item {
+    display: flex; justify-content: space-between; padding: 20px 0;
+    border-bottom: 1px solid var(--border-ui); font-size: 0.95rem; font-weight: 600;
+}
+.s-item strong { color: var(--accent-color); }
+.extra-info { margin-top: 40px; font-size: 0.7rem; opacity: 0.4; line-height: 2; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+
+/* BOTÕES E FIXOS */
+.dark-toggle { position: fixed; top: 35px; right: 40px; background: var(--card-bg); border: 1px solid var(--border-ui); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; color: var(--text); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+.whatsapp-fixed { position: fixed; bottom: 35px; right: 40px; background: #25d366; padding: 18px; border-radius: 50%; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+/* RESPONSIVO */
+@media (max-width: 1200px) {
+    .main-layout { grid-template-columns: 1fr; gap: 60px; }
+    .image-column { order: -1; max-width: 500px; margin: 0 auto; }
+}
